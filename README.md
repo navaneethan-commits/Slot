@@ -1,31 +1,58 @@
-# Ex04 Time Table
-# Date:
-# AIM
-To write a html webpage page to display your slot timetable.
+from http.server import HTTPServer, BaseHTTPRequestHandler
 
-# ALGORITHM
-## STEP 1
-Create a Django-admin Interface.
+content = """
+ <!DOCTYPE html>
+<html>
+<head>
+    <title>Top 5 Revenue Generating Software Companies</title>
+</head>
+<body>
+    <table>
+        <caption>Top 5 Revenue Generating Software Companies</caption>
+        <tr>
+            <th>s.no</th>
+            <th>companies</th>
+            <th>revenue</th>
+        </tr>
+        <tr>
+            <td>1</td>
+            <td>Microsoft</td>
+            <td>65 billion</td>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td>Oracle</td>
+            <td>29.6 billion</td>
+        </tr>
+        <tr>
+            <td>3</td>
+            <td>IBM</td>
+            <td>29.1 billion</td>
+        </tr>
+        <tr>
+            <td>4</td>
+            <td>SAP</td>
+            <td>6.4 billion</td>
+        </tr>
+        <tr>
+            <td>5</td>
+            <td>Symantec</td>
+            <td>5.6 billion</td>
+        </tr>
+    </table>
+</body>
+</html>
+"""
 
-## STEP 2
-Create a static folder and inert HTML code.
+class MyHandler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        print("Request received")
+        self.send_response(200)
+        self.send_header('Content-type', 'text/html; charset=utf-8')
+        self.end_headers()
+        self.wfile.write(content.encode())
 
-## STEP 3
-Create a simple table using `<table>` tag in html.
-
-## STEP 4
-Add header row using `<th>` tag.
-
-## STEP 5
-Add your timetable using `<td>` tag.
-
-## STEP 6
-Execute the program using runserver command.
-
-# PROGRAM
-```
-```
-# OUTPUT
-
-# RESULT
-The program for creating slot timetable using basic HTML tags is executed successfully.
+server_address = ('', 8000)
+httpd = HTTPServer(server_address, MyHandler)
+print("My webserver is running...")
+httpd.serve_forever()
